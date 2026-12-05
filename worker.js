@@ -71,7 +71,8 @@ export default {
 
       if (!response.ok) {
         return sendJSON({
-          error: data?.error?.message || "YouTube API request failed"
+          error: data?.error?.message || "YouTube API request failed",
+          status: response.status
         }, response.status);
       }
 
@@ -91,7 +92,8 @@ export default {
 
     } catch (error) {
       return sendJSON({
-        error: "Could not reach YouTube API"
+        error: "Could not reach YouTube API",
+        details: error.message || String(error)
       }, 502);
     }
   }
